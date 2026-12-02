@@ -6,7 +6,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
+  AlertDialogTitle
 } from '@/shared/ui/alert-dialog'
 import { Button } from '@/shared/ui/button'
 import { useDeleteRecipe } from '../model/useDeleteRecipe'
@@ -40,7 +40,7 @@ export function DeleteRecipeButton({ recipeId, recipeTitle, onDeleted }: Props) 
           <AlertDialogHeader>
             <AlertDialogTitle>Удалить рецепт?</AlertDialogTitle>
             <AlertDialogDescription>
-              «{recipeTitle}» будет удалён без возможности восстановления.
+              <b>«{recipeTitle}»</b> будет удалён без возможности восстановления
             </AlertDialogDescription>
           </AlertDialogHeader>
           {error && <p className="text-sm text-destructive">{error.message}</p>}

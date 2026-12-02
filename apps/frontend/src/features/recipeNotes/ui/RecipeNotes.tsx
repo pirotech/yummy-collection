@@ -1,40 +1,40 @@
-import { useState } from "react";
-import { ApiError } from "@/shared/api";
-import { Alert, AlertDescription } from "@/shared/ui/alert";
-import { Button } from "@/shared/ui/button";
-import { Textarea } from "@/shared/ui/textarea";
-import { useUpdateNotes } from "../model/useUpdateNotes";
+import { useState } from 'react'
+import { ApiError } from '@/shared/api'
+import { Alert, AlertDescription } from '@/shared/ui/alert'
+import { Button } from '@/shared/ui/button'
+import { Textarea } from '@/shared/ui/textarea'
+import { useUpdateNotes } from '../model/useUpdateNotes'
 
-const MAX_LENGTH = 10_000;
+const MAX_LENGTH = 10_000
 
 type Props = {
-  recipeId: string;
-  notes: string | null;
-};
+  recipeId: string
+  notes: string | null
+}
 
 export function RecipeNotes({ recipeId, notes }: Props) {
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState("");
-  const { mutate, isPending, error, reset } = useUpdateNotes(recipeId);
+  const [editing, setEditing] = useState(false)
+  const [draft, setDraft] = useState('')
+  const { mutate, isPending, error, reset } = useUpdateNotes(recipeId)
 
   const startEditing = () => {
-    setDraft(notes ?? "");
-    setEditing(true);
-  };
+    setDraft(notes ?? '')
+    setEditing(true)
+  }
 
   const cancel = () => {
-    reset();
-    setEditing(false);
-  };
+    reset()
+    setEditing(false)
+  }
 
   const save = () => {
-    mutate(draft, { onSuccess: () => setEditing(false) });
-  };
+    mutate(draft, { onSuccess: () => setEditing(false) })
+  }
 
   const errorMessage =
     error instanceof ApiError && error.status === 404
-      ? "Рецепт не найден: возможно, его удалили на другом устройстве."
-      : error?.message;
+      ? 'Рецепт не найден: возможно, его удалили на другом устройстве'
+      : error?.message
 
   return (
     <section className="space-y-3">
@@ -42,7 +42,7 @@ export function RecipeNotes({ recipeId, notes }: Props) {
         <h2 className="text-lg font-semibold">Заметки</h2>
         {!editing && (
           <Button variant="outline" size="sm" onClick={startEditing}>
-            {notes ? "Изменить" : "Добавить"}
+            {notes ? 'Изменить' : 'Добавить'}
           </Button>
         )}
       </div>
@@ -55,7 +55,6 @@ export function RecipeNotes({ recipeId, notes }: Props) {
             maxLength={MAX_LENGTH}
             rows={5}
             autoFocus
-            placeholder="Что поменять в следующий раз, чем заменить ингредиент…"
             aria-label="Заметки к рецепту"
           />
           {errorMessage && (
@@ -64,11 +63,8 @@ export function RecipeNotes({ recipeId, notes }: Props) {
             </Alert>
           )}
           <div className="flex gap-3">
-            <Button
-              onClick={save}
-              disabled={isPending || draft === (notes ?? "")}
-            >
-              {isPending ? "Сохраняем…" : "Сохранить"}
+            <Button onClick={save} disabled={isPending || draft === (notes ?? '')}>
+              {isPending ? 'Сохраняем…' : 'Сохранить'}
             </Button>
             <Button variant="outline" onClick={cancel} disabled={isPending}>
               Отмена
@@ -82,5 +78,5 @@ export function RecipeNotes({ recipeId, notes }: Props) {
         <p className="text-muted-foreground">Заметок пока нет</p>
       )}
     </section>
-  );
+  )
 }

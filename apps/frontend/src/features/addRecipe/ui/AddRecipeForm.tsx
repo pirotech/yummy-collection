@@ -22,7 +22,7 @@ export function AddRecipeForm() {
           inputMode="url"
           required
           aria-label="Ссылка на рецепт"
-          placeholder="Вставьте ссылку на рецепт https://…"
+          placeholder="Вставьте ссылку на рецепт"
           value={url}
           onChange={(e) => {
             setUrl(e.target.value)
@@ -36,7 +36,7 @@ export function AddRecipeForm() {
 
       {isPending && (
         <p className="text-sm text-muted-foreground">
-          Загружаем страницу и разбираем рецепт, это может занять несколько секунд.
+          Загружаем страницу и разбираем рецепт, это может занять несколько секунд
         </p>
       )}
       {error && (

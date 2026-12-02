@@ -1,12 +1,12 @@
-import { RecipeCard, useRecipes } from '@/entities/recipe'
-import { Alert, AlertDescription } from '@/shared/ui/alert'
-import { Button } from '@/shared/ui/button'
-import { Skeleton } from '@/shared/ui/skeleton'
+import { RecipeCard, useRecipes } from "@/entities/recipe";
+import { Alert, AlertDescription } from "@/shared/ui/alert";
+import { Button } from "@/shared/ui/button";
+import { Skeleton } from "@/shared/ui/skeleton";
 
-const gridClass = 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3'
+const gridClass = "grid gap-4 sm:grid-cols-2 lg:grid-cols-3";
 
 export function RecipeList() {
-  const { data, isPending, isError, error, refetch, isRefetching } = useRecipes()
+  const { data, isPending, isError, error, refetch, isRefetching } = useRecipes();
 
   if (isPending) {
     return (
@@ -15,7 +15,7 @@ export function RecipeList() {
           <Skeleton key={i} className="h-64 w-full" />
         ))}
       </div>
-    )
+    );
   }
 
   if (isError) {
@@ -28,15 +28,15 @@ export function RecipeList() {
           </Button>
         </AlertDescription>
       </Alert>
-    )
+    );
   }
 
   if (data.length === 0) {
     return (
       <p className="py-12 text-center text-muted-foreground">
-        Пока ничего нет. Вставьте ссылку на рецепт в поле выше.
+        Пока ничего нет. Вставьте ссылку на рецепт в поле выше
       </p>
-    )
+    );
   }
 
   return (
@@ -47,5 +47,5 @@ export function RecipeList() {
         </li>
       ))}
     </ul>
-  )
+  );
 }
