@@ -8,7 +8,7 @@ import { StepSpeakButton, useSpeech } from '@/features/readAloud'
 import { ApiError } from '@/shared/api'
 import { Alert, AlertDescription } from '@/shared/ui/alert'
 import { Skeleton } from '@/shared/ui/skeleton'
-import { Button, buttonVariants } from '@/shared/ui/button'
+import { Button } from '@/shared/ui/button'
 
 const backLink = (
   <Link to="/" className="text-sm text-muted-foreground underline-offset-4 hover:underline">
