@@ -8,9 +8,7 @@ export function TelegramLogin() {
   if (start.data && status === "expired") {
     return (
       <div className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          Время вышло или вход уже использован.
-        </p>
+        <p className="text-sm text-muted-foreground">Время вышло или вход уже использован.</p>
         <Button className="w-full" onClick={reset}>
           Попробовать снова
         </Button>
@@ -20,7 +18,7 @@ export function TelegramLogin() {
 
   if (start.data) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-4 mt-4">
         <ol className="list-decimal space-y-1 pl-5 text-sm text-muted-foreground">
           <li>Откройте бота и нажмите Start.</li>
           <li>В чате нажмите «Подтвердить».</li>
@@ -43,19 +41,12 @@ export function TelegramLogin() {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted-foreground">
-        Бот Telegram подтвердит вход. Почта не нужна.
-      </p>
       {start.error && (
         <Alert variant="destructive">
           <AlertDescription>{start.error.message}</AlertDescription>
         </Alert>
       )}
-      <Button
-        className="w-full"
-        disabled={start.isPending}
-        onClick={() => start.mutate()}
-      >
+      <Button className="w-full mt-4" disabled={start.isPending} onClick={() => start.mutate()}>
         {start.isPending ? "Готовим вход…" : "Войти через Telegram"}
       </Button>
     </div>

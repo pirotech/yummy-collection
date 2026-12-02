@@ -7,3 +7,4 @@ __pycache__/
 node_modules/
 .DS_Store
 apps/api/alembic/script.py.mako
+.idea

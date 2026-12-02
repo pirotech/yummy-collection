@@ -1,50 +1,38 @@
-import { useMemo, type ReactNode } from "react";
-import { RemoteImage } from "@/shared/ui/remote-image";
-import type { Recipe } from "../api/recipeApi";
-import { formatDate } from "../lib/formatDate";
-import { formatMinutes } from "../lib/formatMinutes";
-import { hostname } from "../lib/hostname";
-import {
-  parseIngredient,
-  scaleIngredient,
-  scaleServings,
-} from "../lib/scaling";
+import { useMemo, type ReactNode } from 'react'
+import { RemoteImage } from '@/shared/ui/remote-image'
+import type { Recipe } from '../api/recipeApi'
+import { formatDate } from '../lib/formatDate'
+import { formatMinutes } from '../lib/formatMinutes'
+import { hostname } from '../lib/hostname'
+import { parseIngredient, scaleIngredient, scaleServings } from '../lib/scaling'
 
 type Props = {
-  recipe: Recipe;
-  scale?: number;
-  scaleControl?: ReactNode;
-  renderStepAction?: (index: number) => ReactNode;
-};
+  recipe: Recipe
+  scale?: number
+  scaleControl?: ReactNode
+  renderStepAction?: (index: number) => ReactNode
+}
 
-export function RecipeDetails({
-  recipe,
-  scale = 1,
-  scaleControl,
-  renderStepAction,
-}: Props) {
+export function RecipeDetails({ recipe, scale = 1, scaleControl, renderStepAction }: Props) {
   // Разбор строк зависит только от рецепта, поэтому при смене множителя не повторяется
   const parsedIngredients = useMemo(
     () => recipe.ingredients.map((i) => parseIngredient(i.raw)),
-    [recipe.ingredients],
-  );
+    [recipe.ingredients]
+  )
 
   const meta = [
     recipe.totalTimeMinutes != null && formatMinutes(recipe.totalTimeMinutes),
     recipe.servings && scaleServings(recipe.servings, scale),
-    `Добавлен ${formatDate(recipe.createdAt)}`,
-  ].filter(Boolean);
+    `Добавлен ${formatDate(recipe.createdAt)}`
+  ].filter(Boolean)
 
   return (
     <div className="space-y-8">
-      <RemoteImage
-        src={recipe.imageUrl}
-        className="aspect-video w-full rounded-xl object-cover"
-      />
+      <RemoteImage src={recipe.imageUrl} className="aspect-video w-full rounded-xl object-cover" />
 
       <header className="space-y-2">
         <h1 className="text-2xl font-semibold">{recipe.title}</h1>
-        <p className="text-sm text-muted-foreground">{meta.join(" · ")}</p>
+        <p className="text-sm text-muted-foreground">{meta.join(' · ')}</p>
         <a
           href={recipe.sourceUrl}
           target="_blank"
@@ -92,5 +80,5 @@ export function RecipeDetails({
         )}
       </section>
     </div>
-  );
+  )
 }
