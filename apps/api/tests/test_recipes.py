@@ -171,3 +171,44 @@ def test_same_url_for_different_users(client, other_client):
     b = other_client.post("/api/recipes", json=url)
     assert a.status_code == b.status_code == 201
     assert a.json()["id"] != b.json()["id"]
+
+MANUAL = {
+    "title": "Шарлотка",
+    "ingredients": [{"raw": "3 яблока"}, {"raw": "1 стакан муки"}],
+    "steps": [{"text": "Замесить тесто."}],
+}
+
+
+def _create_manual(client, **overrides):
+    return client.post("/api/recipes/manual", json={**MANUAL, **overrides})
+
+
+@pytest.fixture
+def no_fetch(monkeypatch):
+    def boom(url):
+        raise AssertionError("fetch_html вызван для ручного рецепта")
+
+    monkeypatch.setattr("app.api.recipes.fetch_html", boom)
+
+
+def test_manual_create(client, no_fetch):
+    r = _create_manual(client)
+    assert r.status_code == 201
+    body = r.json()
+    assert body["source_url"] is None
+    assert body["title"] == "Шарлотка"
+    assert client.get(f"/api/recipes/{body['id']}").json() == body
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [{"title": "   "}, {"ingredients": []}, {"image_url": "javascript:alert(1)"}],
+)
+def test_manual_create_invalid(client, overrides):
+    assert _create_manual(client, **overrides).status_code == 422
+    assert client.get("/api/recipes").json() == []
+
+
+def test_manual_recipes_are_not_deduplicated(client):
+    a, b = _create_manual(client), _create_manual(client)
+    assert a.json()["id"] != b.json()["id"]

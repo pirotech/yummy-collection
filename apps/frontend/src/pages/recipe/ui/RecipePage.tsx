@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { ArrowLeft } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { RecipeDetails, canScaleRecipe, useRecipe, type Recipe } from '@/entities/recipe'
 import { DeleteRecipeButton } from '@/features/deleteRecipe'
@@ -11,8 +12,11 @@ import { Skeleton } from '@/shared/ui/skeleton'
 import { Button } from '@/shared/ui/button'
 
 const backLink = (
-  <Link to="/" className="text-sm text-muted-foreground underline-offset-4 hover:underline">
-    ← Все рецепты
+  <Link
+    to="/"
+    className="flex gap-2 items-center text-sm text-muted-foreground underline-offset-4 hover:underline"
+  >
+    <ArrowLeft className="inline w-4" /> Все рецепты
   </Link>
 )
 

@@ -4,12 +4,13 @@ import { RemoteImage } from '@/shared/ui/remote-image'
 import type { Recipe } from '../api/recipeApi'
 import { formatMinutes } from '../lib/formatMinutes'
 import { hostname } from '../lib/hostname'
+import { SquareArrowUpRightExitIcon } from 'lucide-react'
 
 export function RecipeCard({ recipe }: { recipe: Recipe }) {
   const meta = [
     recipe.totalTimeMinutes != null && formatMinutes(recipe.totalTimeMinutes),
     recipe.servings,
-    `Ингредиентов: ${recipe.ingredients.length}`,
+    `Ингредиентов: ${recipe.ingredients.length}`
   ].filter(Boolean)
 
   return (
@@ -31,14 +32,19 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
       <CardContent className="space-y-1 text-sm text-muted-foreground">
         <p>{meta.join(' · ')}</p>
         {/* relative z-10 поднимает ссылку над растянутым слоем, и она остаётся отдельно кликабельной */}
-        <a
-          href={recipe.sourceUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="relative z-10 block truncate underline-offset-4 hover:underline"
-        >
-          {hostname(recipe.sourceUrl)}
-        </a>
+        {recipe.sourceUrl ? (
+          <a
+            href={recipe.sourceUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1 relative z-10 truncate underline-offset-4 hover:underline"
+          >
+            {hostname(recipe.sourceUrl)}
+            <SquareArrowUpRightExitIcon className="inline w-3" />
+          </a>
+        ) : (
+          <p>Свой рецепт</p>
+        )}
       </CardContent>
     </Card>
   )
