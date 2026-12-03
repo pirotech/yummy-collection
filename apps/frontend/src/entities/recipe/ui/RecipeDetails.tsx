@@ -1,4 +1,5 @@
 import { useMemo, type ReactNode } from 'react'
+import { SquareArrowUpRightExitIcon } from 'lucide-react'
 import { RemoteImage } from '@/shared/ui/remote-image'
 import type { Recipe } from '../api/recipeApi'
 import { formatDate } from '../lib/formatDate'
@@ -33,14 +34,17 @@ export function RecipeDetails({ recipe, scale = 1, scaleControl, renderStepActio
       <header className="space-y-2">
         <h1 className="text-2xl font-semibold">{recipe.title}</h1>
         <p className="text-sm text-muted-foreground">{meta.join(' · ')}</p>
-        <a
-          href={recipe.sourceUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="text-sm text-muted-foreground underline-offset-4 hover:underline"
-        >
-          Источник: {hostname(recipe.sourceUrl)}
-        </a>
+        {recipe.sourceUrl && (
+          <a
+            href={recipe.sourceUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm text-muted-foreground underline-offset-4 hover:underline"
+          >
+            Источник: {hostname(recipe.sourceUrl)}{' '}
+            <SquareArrowUpRightExitIcon className="inline w-3" />
+          </a>
+        )}
       </header>
 
       <section>

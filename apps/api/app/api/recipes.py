@@ -6,7 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from app.api.deps import CurrentUser, DbSession
 from app.db.models import Recipe, User
-from app.schemas.recipe import RecipeCreate, RecipeRead, RecipeUpdate
+from app.schemas.recipe import RecipeCreate, RecipeManualCreate, RecipeRead, RecipeUpdate
 from app.services.errors import RecipeImportError
 from app.services.fetcher import fetch_html
 from app.services.parser import parse_recipe
@@ -84,6 +84,26 @@ def create_recipe(
             raise
         response.status_code = status.HTTP_200_OK
         return existing
+    db.refresh(recipe)
+    return recipe
+
+
+@router.post("/manual", response_model=RecipeRead, status_code=status.HTTP_201_CREATED)
+def create_manual_recipe(payload: RecipeManualCreate, db: DbSession, user: CurrentUser) -> Recipe:
+    recipe = Recipe(
+        user_id=user.id,
+        source_url=None,
+        url_key=None,
+        title=payload.title,
+        image_url=payload.image_url,
+        servings=payload.servings,
+        total_time_minutes=payload.total_time_minutes,
+        ingredients=[i.model_dump() for i in payload.ingredients],
+        steps=[s.model_dump() for s in payload.steps],
+        notes=payload.notes,
+    )
+    db.add(recipe)
+    db.commit()
     db.refresh(recipe)
     return recipe
 
